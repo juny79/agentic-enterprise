@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic Enterprise Control Tower | Obsidian × LangGraph × Solar × RTX 3070</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #0b0f19; color: #e2e8f0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+    .card { background: #111827; border: 1px solid #1f2937; border-radius: 0.75rem; }
+    .badge-level1 { background: #064e3b; color: #6ee7b7; border: 1px solid #047857; }
+    .badge-level2 { background: #1e1b4b; color: #a5b4fc; border: 1px solid #4338ca; }
+  </style>
+</head>
+<body class="min-h-screen p-6">
+  <!-- Header -->
+  <header class="max-w-7xl mx-auto mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-gray-800 pb-6">
+    <div>
+      <div class="flex items-center gap-3">
+        <span class="px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full bg-indigo-600 text-white">Agentic Enterprise v1.0</span>
+        <span class="px-3 py-1 text-xs font-semibold rounded-full badge-level1">Local: RTX 3070 8GB (Ollama)</span>
+        <span class="px-3 py-1 text-xs font-semibold rounded-full badge-level2">Cloud: Upstage Solar Pro</span>
+      </div>
+      <h1 class="text-3xl font-extrabold text-white mt-2">🏛️ AI 에이전트 전사 통합 관제소 & 옵시디언 브릿지</h1>
+      <p class="text-sm text-gray-400 mt-1">반도체 서브 장비·차세대 열관리(액침냉각 CDU/칠러) 특허 공백 해킹 · CAD/BOM 자동화 · GraphRAG 공급망 매칭 플랫폼</p>
+    </div>
+
+    <!-- Run New Pipeline Form -->
+    <form action="/api/run-pipeline" method="post" class="card p-4 flex flex-col sm:flex-row items-center gap-3">
+      <div>
+        <label class="block text-xs text-gray-400">프로젝트 ID</label>
+        <input type="text" name="project_id" value="PRJ-2026-CDU02" class="bg-gray-900 border border-gray-700 rounded px-3 py-1.5 text-sm text-white w-40" required />
+      </div>
+      <div>
+        <label class="block text-xs text-gray-400">타겟 기술 도메인</label>
+        <input type="text" name="target_domain" value="2-Phase 액침냉각 CDU 및 극저온 칠러" class="bg-gray-900 border border-gray-700 rounded px-3 py-1.5 text-sm text-white w-64" required />
+      </div>
+      <button type="submit" class="mt-4 sm:mt-0 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-4 py-2 rounded-lg text-sm transition cursor-pointer">
+        🚀 1~5본부 통합 파이프라인 가동
+      </button>
+    </form>
+  </header>
+
+  <main class="max-w-7xl mx-auto space-y-8">
+    <!-- Top KPI Row (FinOps & RTX 3070 VRAM & DB Status) -->
+    <section class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div class="card p-5">
+        <div class="text-xs text-gray-400 uppercase">RTX 3070 (8GB VRAM) 멀티플렉서</div>
+        <div class="text-xl font-bold text-emerald-400 mt-1">{{ vram_info.vram_used_gb }} GB / {{ vram_info.vram_limit_gb }} GB</div>
+        <div class="text-xs text-gray-400 mt-1">상주 모델: <code class="text-gray-200">{{ vram_info.active_local_model }}</code></div>
+        <form action="/api/vram-swap" method="post" class="mt-3 flex gap-2">
+          <input type="hidden" name="mode" value="slm" />
+          <button type="submit" class="text-xs bg-gray-800 hover:bg-gray-700 px-2.5 py-1 rounded border border-gray-700">SLM 전환(4.8GB)</button>
+        </form>
+      </div>
+
+      <div class="card p-5">
+        <div class="text-xs text-gray-400 uppercase">5본부 FinOps 누적 토큰 / 비용</div>
+        <div class="text-xl font-bold text-indigo-400 mt-1">${{ db_summary.total_cost_usd }} <span class="text-xs text-gray-500">/ 일일 한도 ${{ daily_budget_usd }}</span></div>
+        <div class="text-xs text-gray-400 mt-1">누적 토큰: <strong class="text-white">{{ db_summary.total_tokens }}</strong> tokens (80%+ 로컬 절감)</div>
+      </div>
+
+      <div class="card p-5">
+        <div class="text-xs text-gray-400 uppercase">1본부 특허 침해 리스크 저감</div>
+        <div class="text-xl font-bold text-amber-400 mt-1">0.82 (위험) ➔ <span class="text-emerald-400">0.12 (안전)</span></div>
+        <div class="text-xs text-gray-400 mt-1">All Elements Rule 기반 무동력 벤츄리 회피 설계</div>
+      </div>
+
+      <div class="card p-5">
+        <div class="text-xs text-gray-400 uppercase">하이브리드 DB 연동 상태</div>
+        <div class="text-xl font-bold text-sky-400 mt-1">SQLite · Chroma · Neo4j</div>
+        <div class="text-xs text-gray-400 mt-1">표준 부품 {{ db_summary.parts_count }}종 · 협력사 그래프 {{ ontology_nodes|length }}곳</div>
+      </div>
+    </section>
+
+    <!-- Obsidian Folder-as-State & HITL Gate Section -->
+    <section class="card p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-xl font-bold text-white">📂 옵시디언 볼트 상태 머신 (Folder as State) & HITL 결재판</h2>
+          <p class="text-xs text-gray-400">옵시디언에서 <code>human_approved: true</code>로 변경하거나 아래 <strong>[CEO 즉시 승인]</strong> 버튼을 누르면 <code>4_Approved_DB</code> 및 데이터베이스에 자동 적재됩니다.</p>
+        </div>
+        <span class="text-xs text-indigo-300 bg-indigo-950/60 border border-indigo-800 px-3 py-1 rounded">Vault Path: <code>./obsidian_vault</code></span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- 1_Inbox -->
+        <div class="bg-gray-900/70 border border-gray-800 rounded-lg p-4">
+          <h3 class="text-sm font-bold text-gray-300 mb-3">📥 1_Inbox (수집 대기: {{ vault_state['1_Inbox']|length }}건)</h3>
+          <div class="space-y-3">
+            {% for note in vault_state['1_Inbox'] %}
+            <div class="p-3 bg-gray-950 rounded border border-gray-800 text-xs">
+              <div class="font-semibold text-white">{{ note.name }}</div>
+              <pre class="text-gray-400 mt-1 whitespace-pre-wrap font-mono text-[11px] max-h-28 overflow-y-auto">{{ note.preview }}</pre>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- 3_Human_Review (HITL Gate) -->
+        <div class="bg-amber-950/20 border border-amber-700/60 rounded-lg p-4">
+          <h3 class="text-sm font-bold text-amber-300 mb-3">🚨 3_Human_Review (CEO 결재 대기: {{ vault_state['3_Human_Review']|length }}건)</h3>
+          <div class="space-y-3">
+            {% for note in vault_state['3_Human_Review'] %}
+            <div class="p-3 bg-gray-950 rounded border border-amber-800/60 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-amber-200">{{ note.name }}</span>
+                <span class="px-2 py-0.5 rounded bg-amber-900/60 text-amber-300 text-[10px]">pending_approval</span>
+              </div>
+              <pre class="text-gray-400 mt-2 whitespace-pre-wrap font-mono text-[11px] max-h-36 overflow-y-auto">{{ note.preview }}</pre>
+              <form action="/api/approve-note" method="post" class="mt-3">
+                <input type="hidden" name="filename" value="{{ note.name }}" />
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-1.5 rounded text-xs transition cursor-pointer">
+                  ✅ CEO 최종 승인 (human_approved: true ➔ 4_Approved_DB 이관)
+                </button>
+              </form>
+            </div>
+            {% else %}
+            <div class="text-xs text-gray-500 py-6 text-center">현재 결재 대기 중인 문서가 없습니다. 상단 파이프라인을 가동해 보세요!</div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- 4_Approved_DB -->
+        <div class="bg-emerald-950/20 border border-emerald-800/60 rounded-lg p-4">
+          <h3 class="text-sm font-bold text-emerald-300 mb-3">🗄️ 4_Approved_DB (승인 및 DB 동기화 완료: {{ vault_state['4_Approved_DB']|length }}건)</h3>
+          <div class="space-y-3">
+            {% for note in vault_state['4_Approved_DB'] %}
+            <div class="p-3 bg-gray-950 rounded border border-emerald-800/50 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-emerald-200">{{ note.name }}</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-900/60 text-emerald-300 text-[10px]">approved & synced</span>
+              </div>
+              <div class="text-gray-400 mt-1 text-[11px]">경로: <code>{{ note.rel_path }}</code></div>
+            </div>
+            {% else %}
+            <div class="text-xs text-gray-500 py-6 text-center">승인 완료된 노트가 여기에 영구 축적됩니다.</div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2본부 Standard Parts DB & 3본부 GraphRAG Ecosystem -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- 2본부 SQLite Standard Parts -->
+      <div class="card p-6">
+        <h2 class="text-lg font-bold text-white mb-1">⚙️ 2본부: 사내 표준 부품 DB (SQLite) & 대체 소싱</h2>
+        <p class="text-xs text-gray-400 mb-4"><code>ezdxf</code> 도면 파싱 후 고가 외산/특허 침해 부품을 국산/표준 부품으로 자동 매칭하여 Excel BOM을 생성합니다.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-gray-800 text-gray-400">
+                <th class="py-2">모델 코드 (제조사)</th>
+                <th class="py-2">단가 / 납기</th>
+                <th class="py-2">대체 효과 (XAI 근거)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-800/60">
+              {% for p in parts %}
+              <tr>
+                <td class="py-2.5 font-medium text-white">
+                  <code>{{ p.model_code }}</code> <span class="text-gray-400">({{ p.manufacturer }})</span>
+                  <div class="text-[11px] text-gray-500">{{ p.spec_summary }}</div>
+                </td>
+                <td class="py-2.5 text-emerald-400 font-semibold">
+                  {{ "{:,}".format(p.unit_price_krw) }}원
+                  <div class="text-[11px] text-gray-400">{{ p.lead_time_days }}일</div>
+                </td>
+                <td class="py-2.5 text-gray-300 text-[11px]">
+                  <div>대체: <span class="text-amber-300">{{ p.replaces_expensive_part }}</span></div>
+                  <div class="text-gray-500">출처: {{ p.catalog_ref }}</div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3본부 Neo4j GraphRAG Supply Chain & 4본부 Signal Radar -->
+      <div class="card p-6">
+        <h2 class="text-lg font-bold text-white mb-1">🕸️ 3·4본부: 반도체/제조 지식 그래프 (GraphRAG) & 영업 신호 레이더</h2>
+        <p class="text-xs text-gray-400 mb-4">경기 남부 반도체 벨트(평택·화성) 및 동남권(창원) 협력사 역량과 긴급 채용 공고(Pain-Point)를 실시간 매칭합니다.</p>
+        <div class="space-y-3">
+          {% for node in ontology_nodes %}
+          <div class="p-3.5 bg-gray-900/90 border border-gray-800 rounded-lg text-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-white text-sm">{{ node.company }} <span class="text-xs font-normal text-indigo-400">({{ node.tier }})</span></span>
+              <span class="text-gray-400">{{ node.region }} | 연매출 {{ node.revenue_krw_billion }}억</span>
+            </div>
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              {% for skill in node.skills %}
+              <span class="px-2 py-0.5 bg-gray-800 text-sky-300 rounded text-[11px]">#{{ skill }}</span>
+              {% endfor %}
+            </div>
+            <div class="mt-2 text-amber-300 bg-amber-950/30 border border-amber-900/50 px-2.5 py-1.5 rounded">
+              📡 <strong>채용/병목 시그널:</strong> {{ node.hiring_signal }} ➔ <em>{{ node.pain_point }}</em>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- 5본부 FinOps & Security Router Execution Log -->
+    <section class="card p-6">
+      <h2 class="text-lg font-bold text-white mb-1">🛡️ 5본부: FinOps 토큰 가계부 & 보안 라우팅 감사 로그 (SQLite 실시간 연동)</h2>
+      <p class="text-xs text-gray-400 mb-4">Level 1(기밀 도면/BOM)은 외부 망이 차단된 RTX 3070 로컬 Ollama에서 처리하고, Level 2(특허 청구항 논리 대조/Text2Cypher)는 기업명 비식별화(Masking) 후 Upstage Solar Pro로 라우팅합니다.</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-gray-800 text-gray-400">
+              <th class="py-2">시각</th>
+              <th class="py-2">프로젝트</th>
+              <th class="py-2">담당 본부</th>
+              <th class="py-2">작업 내용</th>
+              <th class="py-2">보안 등급</th>
+              <th class="py-2">추론 엔진</th>
+              <th class="py-2">RTX 3070 VRAM</th>
+              <th class="py-2">토큰 / 비용</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-800/60">
+            {% for log in db_summary.finops_logs %}
+            <tr>
+              <td class="py-2 text-gray-400 font-mono">{{ log.timestamp }}</td>
+              <td class="py-2 text-white font-semibold">{{ log.project_id }}</td>
+              <td class="py-2 text-indigo-300">{{ log.squad_name }}</td>
+              <td class="py-2 text-gray-300">{{ log.task_type }}</td>
+              <td class="py-2">
+                {% if 'Level-1' in log.security_tier %}
+                <span class="px-2 py-0.5 rounded badge-level1 text-[10px]">{{ log.security_tier }}</span>
+                {% else %}
+                <span class="px-2 py-0.5 rounded badge-level2 text-[10px]">{{ log.security_tier }}</span>
+                {% endif %}
+              </td>
+              <td class="py-2 font-mono text-gray-300">{{ log.model_used }}</td>
+              <td class="py-2 text-emerald-400">{{ log.vram_used_gb }} / 8.0 GB</td>
+              <td class="py-2 text-gray-200">{{ log.tokens }} tok (${{ "%.4f"|format(log.cost_usd) }})</td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="8" class="py-4 text-center text-gray-500">아직 실행 로그가 없습니다. 파이프라인을 실행하면 즉시 기록됩니다.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

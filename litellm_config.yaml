@@ -1,0 +1,39 @@
+model_list:
+  # Level 1: Security Tier 1 / Local SLM on RTX 3070 (8GB VRAM) via Ollama
+  - model_name: local-slm
+    litellm_params:
+      model: ollama/qwen2.5:7b-instruct-q4_K_M
+      api_base: http://localhost:11434
+      max_tokens: 4096
+      temperature: 0.1
+
+  # Level 1 Vision: Local VLM for CAD/Schematic parsing on RTX 3070 (Batch loaded via VRAM Multiplexer)
+  - model_name: local-vlm
+    litellm_params:
+      model: ollama/llama3.2-vision:11b-instruct-q4_K_M
+      api_base: http://localhost:11434
+      max_tokens: 4096
+      temperature: 0.1
+
+  # Level 2: Frontier Reasoning (Anonymized Patent Claims, Text2Cypher, Whitepaper Generation) via Upstage Solar
+  - model_name: frontier-solar
+    litellm_params:
+      model: openai/solar-pro
+      api_base: https://api.upstage.ai/v1/solar
+      api_key: os.environ/UPSTAGE_API_KEY
+      max_tokens: 8192
+      temperature: 0.2
+
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 2
+  timeout: 60
+  fallbacks: [{"frontier-solar": ["local-slm"]}]
+
+litellm_settings:
+  cache: true
+  cache_params:
+    type: redis
+    host: localhost
+    port: 6379
+    ttl: 3600

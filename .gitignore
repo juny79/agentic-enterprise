@@ -1,0 +1,31 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables & Secrets
+.env
+*.env.local
+
+# Databases & Local Storage
+data/sqlite/*.db
+data/sqlite/*.sqlite3
+data/chroma/*
+!data/sqlite/.gitkeep
+!data/chroma/.gitkeep
+
+# Obsidian local workspace cache (keep plugins/config template if needed, ignore local workspace state)
+obsidian_vault/.obsidian/workspace.json
+obsidian_vault/.obsidian/workspace-mobile.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,78 @@
+{
+  "nodes": [
+    {
+      "id": "node-target",
+      "type": "text",
+      "text": "### 🎯 타겟 기술 도메인\n**2-Phase 액침냉각 CDU (냉각수 분배 장치)**\n- 목표: 삼성전자 및 글로벌 장비사 선행 특허 회피 설계\n- 핵심 지표: 열교환 효율 18% 향상 & 원가 22% 절감",
+      "x": -450,
+      "y": -60,
+      "width": 320,
+      "height": 180,
+      "color": "4"
+    },
+    {
+      "id": "node-prior-1",
+      "type": "text",
+      "text": "### ⚠️ 선행 특허 A (KR-10-2024-0019283)\n**삼성전자: 액침냉각 챔버의 기액 분리형 응축 매니폴드**\n- 독립항 1항 구성요소:\n  1. [전제부] 2상 불소계 냉매 순환 챔버\n  2. [연결부] 상부 듀얼배플 응축 열교환기\n  3. [특징부] **비례제어 솔레노이드 밸브 기반 압력 평형 루프**\n- 침해 리스크: `0.82 (높음)`",
+      "x": -20,
+      "y": -220,
+      "width": 380,
+      "height": 210,
+      "color": "1"
+    },
+    {
+      "id": "node-prior-2",
+      "type": "text",
+      "text": "### ⚠️ 선행 특허 B (US-11892104-B2)\n**글로벌 장비사: CDU 마이크로채널 열교환 누수 감지 구조**\n- 핵심 청구항: 광학 굴절률 센서 + 이중 실링 O-링 플랜지\n- 침해 리스크: `0.45 (중간)`",
+      "x": -20,
+      "y": 50,
+      "width": 380,
+      "height": 160,
+      "color": "2"
+    },
+    {
+      "id": "node-whitespace",
+      "type": "text",
+      "text": "### 💡 도출된 공백 기술 (White-Space 회피 설계안)\n**무동력 벤츄리(Venturi) 차압 회수 루프 + 다공성 소결 브레이징 열교환 코어**\n- **All Elements Rule 회피 원리**: 선행 특허 A의 '비례제어 솔레노이드 밸브' 구성요소를 완전히 제거(Omission)하고 벤츄리 이젝터 수동 차압 구조로 대체하여 균등론 및 문언 침해 원천 차단\n- **2본부 연계**: SMC 표준 피팅 및 국산 브레이징 코어로 BOM 단가 28% 절감\n- 상태: `3_Human_Review` 승인 대기",
+      "x": 460,
+      "y": -110,
+      "width": 420,
+      "height": 250,
+      "color": "5"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "fromNode": "node-target",
+      "fromSide": "right",
+      "toNode": "node-prior-1",
+      "toSide": "left",
+      "label": "청구항 트리 해체"
+    },
+    {
+      "id": "edge-2",
+      "fromNode": "node-target",
+      "fromSide": "right",
+      "toNode": "node-prior-2",
+      "toSide": "left",
+      "label": "청구항 트리 해체"
+    },
+    {
+      "id": "edge-3",
+      "fromNode": "node-prior-1",
+      "fromSide": "right",
+      "toNode": "node-whitespace",
+      "toSide": "left",
+      "label": "특징부 구성요소 제거 (회피)"
+    },
+    {
+      "id": "edge-4",
+      "fromNode": "node-prior-2",
+      "fromSide": "right",
+      "toNode": "node-whitespace",
+      "toSide": "left",
+      "label": "정전식 차압 센서 대체"
+    }
+  ]
+}
