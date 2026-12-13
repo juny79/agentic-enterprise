@@ -23,3 +23,4 @@ daily_budget_usd: 15.0
 | 2026-11-06 15:41 | 전사 슈퍼바이저 (PRJ-2026-CDU01) | 1~4본부 통합 파이프라인 실행 | Hybrid (L1+L2) | `Ollama + Upstage Solar` | 4.8 / 8.0 GB | 1,249 | $0.0124 |
 | 2026-11-06 15:42 | 전사 슈퍼바이저 (TEST-CDU-99) | 1~4본부 통합 파이프라인 실행 | Hybrid (L1+L2) | `Ollama + Upstage Solar` | 4.8 / 8.0 GB | 1,246 | $0.0123 |
 | 2026-11-06 18:33 | 전사 슈퍼바이저 (TEST-CDU-99) | 1~4본부 통합 파이프라인 실행 | Hybrid (L1+L2) | `Ollama + Upstage Solar` | 4.8 / 8.0 GB | 1,246 | $0.0123 |
+| 2026-11-06 20:59 | 전사 슈퍼바이저 (PRJ-2026-CDU01) | 1~4본부 통합 파이프라인 실행 | Hybrid (L1+L2) | `Ollama + Upstage Solar` | 4.8 / 8.0 GB | 2,310 | $0.0241 |
